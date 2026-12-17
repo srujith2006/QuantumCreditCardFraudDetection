@@ -1,0 +1,51 @@
+{
+  "threshold": 0.4436145565227892,
+  "accuracy": 0.79125,
+  "precision": 0.7054673721340388,
+  "recall": 1.0,
+  "f1": 0.827300930713547,
+  "pr_auc": 0.8820487971756314,
+  "confusion_matrix": [
+    [
+      699,
+      501
+    ],
+    [
+      0,
+      1200
+    ]
+  ],
+  "classification_report": {
+    "legitimate": {
+      "precision": 1.0,
+      "recall": 0.5825,
+      "f1-score": 0.7361769352290679,
+      "support": 1200.0
+    },
+    "fraud": {
+      "precision": 0.7054673721340388,
+      "recall": 1.0,
+      "f1-score": 0.827300930713547,
+      "support": 1200.0
+    },
+    "accuracy": 0.79125,
+    "macro avg": {
+      "precision": 0.8527336860670194,
+      "recall": 0.79125,
+      "f1-score": 0.7817389329713075,
+      "support": 2400.0
+    },
+    "weighted avg": {
+      "precision": 0.8527336860670194,
+      "recall": 0.79125,
+      "f1-score": 0.7817389329713075,
+      "support": 2400.0
+    }
+  },
+  "roc_auc": 0.8776868055555556,
+  "model": "quantum_support_vector_machine",
+  "training_seconds": 1.2157851999800187,
+  "inference_seconds": 83.53815580002265,
+  "evaluation_rows": 2400,
+  "evaluation_fraud_prevalence": 0.5
+}

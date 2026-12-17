@@ -1,0 +1,212 @@
+{
+  "rows": 18000,
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "missing_values": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "duplicate_rows": 0,
+  "fraud_distribution": {
+    "0": 10000,
+    "1": 8000
+  },
+  "fraud_rate": 0.4444444444444444,
+  "class_imbalance_ratio": 1.25,
+  "transaction_type_distribution": {
+    "CASH_OUT": 7506,
+    "TRANSFER": 4844,
+    "PAYMENT": 3365,
+    "CASH_IN": 2215,
+    "DEBIT": 70
+  },
+  "numeric_summary": {
+    "step": {
+      "count": 18000.0,
+      "mean": 298.5726111111,
+      "std": 189.4082487618,
+      "min": 1.0,
+      "25%": 160.0,
+      "50%": 279.0,
+      "75%": 401.0,
+      "max": 743.0
+    },
+    "amount": {
+      "count": 18000.0,
+      "mean": 757837.625,
+      "std": 1821189.875,
+      "min": 0.0,
+      "25%": 32178.1606445312,
+      "50%": 160411.96875,
+      "75%": 467512.28125,
+      "max": 58944752.0
+    },
+    "oldbalanceOrg": {
+      "count": 18000.0,
+      "mean": 1221301.625,
+      "std": 3315764.75,
+      "min": 0.0,
+      "25%": 6204.9274902344,
+      "50%": 98974.2734375,
+      "75%": 702441.3125,
+      "max": 59585040.0
+    },
+    "newbalanceOrig": {
+      "count": 18000.0,
+      "mean": 584285.9375,
+      "std": 2679002.0,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 3.0474998951,
+      "max": 49585040.0
+    },
+    "oldbalanceDest": {
+      "count": 18000.0,
+      "mean": 848157.375,
+      "std": 3110071.75,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 551764.25,
+      "max": 236230512.0
+    },
+    "newbalanceDest": {
+      "count": 18000.0,
+      "mean": 1249438.0,
+      "std": 3620013.0,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 134185.1640625,
+      "75%": 1082915.9375,
+      "max": 236726496.0
+    },
+    "isFraud": {
+      "count": 18000.0,
+      "mean": 0.4444444444,
+      "std": 0.4969177985,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 1.0,
+      "max": 1.0
+    },
+    "isFlaggedFraud": {
+      "count": 18000.0,
+      "mean": 0.0008888889,
+      "std": 0.0298018138,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 1.0
+    }
+  },
+  "numeric_correlations": {
+    "step": {
+      "step": 1.0,
+      "amount": 0.151274,
+      "oldbalanceOrg": 0.073409,
+      "newbalanceOrig": -0.020237,
+      "oldbalanceDest": -0.013915,
+      "newbalanceDest": 0.023442,
+      "isFraud": 0.32806,
+      "isFlaggedFraud": 0.037637
+    },
+    "amount": {
+      "step": 0.151274,
+      "amount": 1.0,
+      "oldbalanceOrg": 0.582651,
+      "newbalanceOrig": 0.100585,
+      "oldbalanceDest": 0.050916,
+      "newbalanceDest": 0.325363,
+      "isFraud": 0.351301,
+      "isFlaggedFraud": 0.067213
+    },
+    "oldbalanceOrg": {
+      "step": 0.073409,
+      "amount": 0.582651,
+      "oldbalanceOrg": 1.0,
+      "newbalanceOrig": 0.847528,
+      "oldbalanceDest": 0.01542,
+      "newbalanceDest": 0.113412,
+      "isFraud": 0.117824,
+      "isFlaggedFraud": 0.059342
+    },
+    "newbalanceOrig": {
+      "step": -0.020237,
+      "amount": 0.100585,
+      "oldbalanceOrg": 0.847528,
+      "newbalanceOrig": 1.0,
+      "oldbalanceDest": 0.047254,
+      "newbalanceDest": 0.00886,
+      "isFraud": -0.12966,
+      "isFlaggedFraud": 0.08054
+    },
+    "oldbalanceDest": {
+      "step": -0.013915,
+      "amount": 0.050916,
+      "oldbalanceOrg": 0.01542,
+      "newbalanceOrig": 0.047254,
+      "oldbalanceDest": 1.0,
+      "newbalanceDest": 0.912959,
+      "isFraud": -0.086515,
+      "isFlaggedFraud": -0.008135
+    },
+    "newbalanceDest": {
+      "step": 0.023442,
+      "amount": 0.325363,
+      "oldbalanceOrg": 0.113412,
+      "newbalanceOrig": 0.00886,
+      "oldbalanceDest": 0.912959,
+      "newbalanceDest": 1.0,
+      "isFraud": 0.008093,
+      "isFlaggedFraud": -0.010295
+    },
+    "isFraud": {
+      "step": 0.32806,
+      "amount": 0.351301,
+      "oldbalanceOrg": 0.117824,
+      "newbalanceOrig": -0.12966,
+      "oldbalanceDest": -0.086515,
+      "newbalanceDest": 0.008093,
+      "isFraud": 1.0,
+      "isFlaggedFraud": 0.033348
+    },
+    "isFlaggedFraud": {
+      "step": 0.037637,
+      "amount": 0.067213,
+      "oldbalanceOrg": 0.059342,
+      "newbalanceOrig": 0.08054,
+      "oldbalanceDest": -0.008135,
+      "newbalanceDest": -0.010295,
+      "isFraud": 0.033348,
+      "isFlaggedFraud": 1.0
+    }
+  },
+  "chronological_steps": {
+    "min": 1,
+    "max": 743,
+    "unique": 743
+  }
+}

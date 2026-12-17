@@ -1,0 +1,113 @@
+{
+  "threshold": 0.4259046159615411,
+  "accuracy": 0.95125,
+  "precision": 0.9384615384615385,
+  "recall": 0.9658333333333333,
+  "f1": 0.9519507186858316,
+  "pr_auc": 0.9916804144870812,
+  "confusion_matrix": [
+    [
+      1124,
+      76
+    ],
+    [
+      41,
+      1159
+    ]
+  ],
+  "classification_report": {
+    "legitimate": {
+      "precision": 0.9648068669527897,
+      "recall": 0.9366666666666666,
+      "f1-score": 0.9505285412262157,
+      "support": 1200.0
+    },
+    "fraud": {
+      "precision": 0.9384615384615385,
+      "recall": 0.9658333333333333,
+      "f1-score": 0.9519507186858316,
+      "support": 1200.0
+    },
+    "accuracy": 0.95125,
+    "macro avg": {
+      "precision": 0.951634202707164,
+      "recall": 0.9512499999999999,
+      "f1-score": 0.9512396299560236,
+      "support": 2400.0
+    },
+    "weighted avg": {
+      "precision": 0.9516342027071641,
+      "recall": 0.95125,
+      "f1-score": 0.9512396299560237,
+      "support": 2400.0
+    }
+  },
+  "roc_auc": 0.9916854166666667,
+  "model": "logistic_regression",
+  "training_seconds": 0.3111096999782603,
+  "inference_seconds": 0.008192999986931682,
+  "validation_inference_seconds": 0.0006411999929696321,
+  "preprocessing_fit_seconds": 0.0880442000052426,
+  "training_rows": 13200,
+  "sampled_training_rows": null,
+  "selected_parameters": {
+    "C": 2.0,
+    "class_weight": "balanced"
+  },
+  "validation_pr_auc": 0.992192669275214,
+  "tuning_candidates": [
+    {
+      "parameters": {
+        "C": 0.5,
+        "class_weight": null
+      },
+      "validation_pr_auc": 0.991091011157854,
+      "fit_seconds": 0.06266919997869991
+    },
+    {
+      "parameters": {
+        "C": 0.5,
+        "class_weight": "balanced"
+      },
+      "validation_pr_auc": 0.991168534738753,
+      "fit_seconds": 0.056380399997578934
+    },
+    {
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null
+      },
+      "validation_pr_auc": 0.9917836638845325,
+      "fit_seconds": 0.05422259998158552
+    },
+    {
+      "parameters": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "validation_pr_auc": 0.9918704962527087,
+      "fit_seconds": 0.05330640001920983
+    },
+    {
+      "parameters": {
+        "C": 2.0,
+        "class_weight": null
+      },
+      "validation_pr_auc": 0.9921562675094557,
+      "fit_seconds": 0.04650409999885596
+    },
+    {
+      "parameters": {
+        "C": 2.0,
+        "class_weight": "balanced"
+      },
+      "validation_pr_auc": 0.992192669275214,
+      "fit_seconds": 0.03802700000233017
+    }
+  ],
+  "class_weight_comparison": {
+    "weighted_best_validation_pr_auc": 0.992192669275214,
+    "unweighted_best_validation_pr_auc": 0.9921562675094557
+  },
+  "iterations": 8
+}

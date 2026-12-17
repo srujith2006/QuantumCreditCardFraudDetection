@@ -1,0 +1,86 @@
+{
+  "dataset": "PaySim",
+  "target": "isFraud",
+  "feature_columns": [
+    "step",
+    "amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "sender_balance_delta",
+    "receiver_balance_delta",
+    "amount_to_sender_balance",
+    "step_hour",
+    "sender_previous_count",
+    "sender_previous_mean_amount",
+    "sender_previous_max_amount",
+    "sender_previous_min_amount",
+    "sender_previous_total_amount",
+    "sender_frequency_per_step",
+    "sender_time_since_previous",
+    "sender_amount_deviation",
+    "receiver_previous_count",
+    "receiver_previous_mean_amount",
+    "receiver_previous_total_amount",
+    "receiver_frequency_per_step",
+    "receiver_time_since_previous",
+    "pair_previous_count",
+    "pair_time_since_previous",
+    "sender_previous_type_cash_in_share",
+    "sender_previous_type_cash_out_share",
+    "sender_previous_type_debit_share",
+    "sender_previous_type_payment_share",
+    "sender_previous_type_transfer_share",
+    "type"
+  ],
+  "history_window_steps": null,
+  "chronological_split": {
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15
+  },
+  "risk_threshold_source": "validation precision-recall curves",
+  "classical_models": [
+    "logistic_regression",
+    "random_forest",
+    "xgboost",
+    "lightgbm",
+    "support_vector_machine"
+  ],
+  "quantum_models": [
+    "quantum_support_vector_machine",
+    "variational_quantum_classifier",
+    "quantum_neural_network"
+  ],
+  "training_seed": 42,
+  "version": "experimental_18000_v1",
+  "dataset_rows": 18000,
+  "dataset_path": "data\\paysim_experimental_18000.csv",
+  "split_rows": {
+    "train": 13200,
+    "validation": 2400,
+    "test": 2400
+  },
+  "quantum_training_sample_cap": 32,
+  "quantum_evaluation_rows": 2400,
+  "quantum_variational_epochs": 2,
+  "split_method": "reproducible class-stratified random split; 1,200 fraud and 1,200 legitimate in each validation and test set; remaining rows used for training",
+  "split_class_counts": {
+    "train": {
+      "rows": 13200,
+      "fraud": 5600,
+      "legitimate": 7600
+    },
+    "validation": {
+      "rows": 2400,
+      "fraud": 1200,
+      "legitimate": 1200
+    },
+    "test": {
+      "rows": 2400,
+      "fraud": 1200,
+      "legitimate": 1200
+    }
+  }
+}

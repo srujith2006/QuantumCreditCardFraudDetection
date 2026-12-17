@@ -1,0 +1,19 @@
+{
+  "simulator": "PennyLane default.qubit",
+  "qubits": 4,
+  "layers": 2,
+  "feature_map": "RY AngleEmbedding",
+  "vqc_ansatz": "StronglyEntanglingLayers",
+  "qnn_ansatz": "trainable RY/RZ layers with ring CNOT and re-uploaded Z angles",
+  "measurement": "Pauli-Z expectation per qubit with trainable sigmoid readout",
+  "training_sample_cap": 32,
+  "evaluation_sample_cap": 2400,
+  "random_seed": 42,
+  "hardware": false,
+  "training_sample_rows": 32,
+  "test_sample_rows": 2400,
+  "training_fraud_prevalence": 0.5,
+  "test_fraud_prevalence": 0.5,
+  "history_window_steps": null,
+  "variational_epochs": 2
+}

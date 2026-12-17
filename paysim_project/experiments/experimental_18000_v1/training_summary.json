@@ -1,0 +1,60 @@
+{
+  "version": "experimental_18000_v1",
+  "dataset": {
+    "version": "experimental_18000_v1",
+    "source_file": "D:\\PaySim\\PS_20174392719_1491204439457_log.csv",
+    "source_rows": 6362620,
+    "source_class_counts": {
+      "fraud": 8213,
+      "legitimate": 6354407
+    },
+    "seed": 42,
+    "selection": {
+      "fraud": 8000,
+      "legitimate": 10000,
+      "sampling": "without replacement within class"
+    },
+    "rows": 18000,
+    "class_counts": {
+      "fraud": 8000,
+      "legitimate": 10000
+    },
+    "fraud_percentage": 44.44444444444444,
+    "legitimate_percentage": 55.55555555555556,
+    "columns": [
+      "source_row",
+      "step",
+      "type",
+      "amount",
+      "nameOrig",
+      "oldbalanceOrg",
+      "newbalanceOrig",
+      "nameDest",
+      "oldbalanceDest",
+      "newbalanceDest",
+      "isFraud",
+      "isFlaggedFraud"
+    ],
+    "split_method": "reproducible class-stratified random split; 1,200 fraud and 1,200 legitimate in each validation and test set; remaining rows used for training",
+    "splits": {
+      "train": {
+        "rows": 13200,
+        "fraud": 5600,
+        "legitimate": 7600
+      },
+      "validation": {
+        "rows": 2400,
+        "fraud": 1200,
+        "legitimate": 1200
+      },
+      "test": {
+        "rows": 2400,
+        "fraud": 1200,
+        "legitimate": 1200
+      }
+    }
+  },
+  "classical_model_count": 5,
+  "quantum_model_count": 3,
+  "elapsed_seconds": 267.3661122999911
+}

@@ -1,0 +1,97 @@
+{
+  "threshold": 0.1075313527464289,
+  "accuracy": 0.9983333333333333,
+  "precision": 0.9991652754590985,
+  "recall": 0.9975,
+  "f1": 0.9983319432860718,
+  "pr_auc": 0.999936228014285,
+  "confusion_matrix": [
+    [
+      1199,
+      1
+    ],
+    [
+      3,
+      1197
+    ]
+  ],
+  "classification_report": {
+    "legitimate": {
+      "precision": 0.997504159733777,
+      "recall": 0.9991666666666666,
+      "f1-score": 0.9983347210657785,
+      "support": 1200.0
+    },
+    "fraud": {
+      "precision": 0.9991652754590985,
+      "recall": 0.9975,
+      "f1-score": 0.9983319432860718,
+      "support": 1200.0
+    },
+    "accuracy": 0.9983333333333333,
+    "macro avg": {
+      "precision": 0.9983347175964378,
+      "recall": 0.9983333333333333,
+      "f1-score": 0.9983333321759251,
+      "support": 2400.0
+    },
+    "weighted avg": {
+      "precision": 0.9983347175964377,
+      "recall": 0.9983333333333333,
+      "f1-score": 0.9983333321759251,
+      "support": 2400.0
+    }
+  },
+  "roc_auc": 0.9999319444444444,
+  "model": "lightgbm",
+  "training_seconds": 0.6421513000386767,
+  "inference_seconds": 0.02215870001236908,
+  "validation_inference_seconds": 0.01076969999121502,
+  "preprocessing_fit_seconds": 0.0880442000052426,
+  "training_rows": 13200,
+  "sampled_training_rows": null,
+  "selected_parameters": {
+    "num_leaves": 31,
+    "class_weight": null
+  },
+  "validation_pr_auc": 0.9999614666857051,
+  "tuning_candidates": [
+    {
+      "parameters": {
+        "num_leaves": 15,
+        "class_weight": null
+      },
+      "validation_pr_auc": 0.9999518212419432,
+      "fit_seconds": 0.17477800001506694
+    },
+    {
+      "parameters": {
+        "num_leaves": 15,
+        "class_weight": "balanced"
+      },
+      "validation_pr_auc": 0.999958007192238,
+      "fit_seconds": 0.13921510000363924
+    },
+    {
+      "parameters": {
+        "num_leaves": 31,
+        "class_weight": null
+      },
+      "validation_pr_auc": 0.9999614666857051,
+      "fit_seconds": 0.16061070002615452
+    },
+    {
+      "parameters": {
+        "num_leaves": 31,
+        "class_weight": "balanced"
+      },
+      "validation_pr_auc": 0.9999583661768738,
+      "fit_seconds": 0.16754749999381602
+    }
+  ],
+  "class_weight_comparison": {
+    "weighted_best_validation_pr_auc": 0.9999583661768738,
+    "unweighted_best_validation_pr_auc": 0.9999614666857051
+  },
+  "iterations": 220
+}

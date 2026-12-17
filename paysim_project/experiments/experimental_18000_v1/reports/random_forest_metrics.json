@@ -1,0 +1,96 @@
+{
+  "threshold": 0.6291553861642006,
+  "accuracy": 0.99625,
+  "precision": 0.9958368026644463,
+  "recall": 0.9966666666666667,
+  "f1": 0.9962515618492295,
+  "pr_auc": 0.9997457994355101,
+  "confusion_matrix": [
+    [
+      1195,
+      5
+    ],
+    [
+      4,
+      1196
+    ]
+  ],
+  "classification_report": {
+    "legitimate": {
+      "precision": 0.9966638865721434,
+      "recall": 0.9958333333333333,
+      "f1-score": 0.9962484368486869,
+      "support": 1200.0
+    },
+    "fraud": {
+      "precision": 0.9958368026644463,
+      "recall": 0.9966666666666667,
+      "f1-score": 0.9962515618492295,
+      "support": 1200.0
+    },
+    "accuracy": 0.99625,
+    "macro avg": {
+      "precision": 0.9962503446182949,
+      "recall": 0.9962500000000001,
+      "f1-score": 0.9962499993489582,
+      "support": 2400.0
+    },
+    "weighted avg": {
+      "precision": 0.996250344618295,
+      "recall": 0.99625,
+      "f1-score": 0.9962499993489581,
+      "support": 2400.0
+    }
+  },
+  "roc_auc": 0.9997208333333333,
+  "model": "random_forest",
+  "training_seconds": 2.4487189000064973,
+  "inference_seconds": 0.03961369997705333,
+  "validation_inference_seconds": 0.0347808999940753,
+  "preprocessing_fit_seconds": 0.0880442000052426,
+  "training_rows": 13200,
+  "sampled_training_rows": null,
+  "selected_parameters": {
+    "max_depth": 16,
+    "class_weight": "balanced_subsample"
+  },
+  "validation_pr_auc": 0.9998230682547308,
+  "tuning_candidates": [
+    {
+      "parameters": {
+        "max_depth": 12,
+        "class_weight": null
+      },
+      "validation_pr_auc": 0.9997772255171098,
+      "fit_seconds": 0.5265539000101853
+    },
+    {
+      "parameters": {
+        "max_depth": 12,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_pr_auc": 0.9996977173419949,
+      "fit_seconds": 0.6561966000008397
+    },
+    {
+      "parameters": {
+        "max_depth": 16,
+        "class_weight": null
+      },
+      "validation_pr_auc": 0.9995901308060716,
+      "fit_seconds": 0.628465599991614
+    },
+    {
+      "parameters": {
+        "max_depth": 16,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_pr_auc": 0.9998230682547308,
+      "fit_seconds": 0.6375028000038583
+    }
+  ],
+  "class_weight_comparison": {
+    "weighted_best_validation_pr_auc": 0.9998230682547308,
+    "unweighted_best_validation_pr_auc": 0.9997772255171098
+  }
+}

@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+venv/
+
+# Large datasets - keep locally
+/PS_20174392719_1491204439457_log.csv
+/paysim_project/data/processed/*.parquet
+/paysim_project/experiments/experimental_18000_v1/data/processed/*.parquet
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+
+# IDE and build cache
+.vscode/
+*.tsbuildinfo
+.ipynb_checkpoints/

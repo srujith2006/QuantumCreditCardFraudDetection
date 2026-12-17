@@ -1,0 +1,17 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+reports/*
+!reports/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/
+
+frontend/node_modules/
+frontend/dist/
+frontend/.env
