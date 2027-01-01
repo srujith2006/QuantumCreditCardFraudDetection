@@ -109,7 +109,7 @@ def main() -> None:
 
     import joblib
     from src.classical_models.pipeline import positive_probability
-    from src.evaluation.metrics import compute_metrics, save_comparison
+    from src.feature_engineering.evaluation.metrics import compute_metrics, save_comparison
     from src.quantum_models.models import train_quantum_models
 
     features = pd.read_parquet(processed_dir / "paysim_historical_features.parquet")

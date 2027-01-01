@@ -59,7 +59,7 @@ def main():
         import pandas as pd
         from src.quantum_models.models import train_quantum_models
         from src.classical_models.pipeline import positive_probability
-        from src.evaluation.metrics import compute_metrics, save_comparison
+        from src.feature_engineering.evaluation.metrics import compute_metrics, save_comparison
 
         features_path = PROJECT_DIR / "data" / "processed" / "paysim_historical_features.parquet"
         features = pd.read_parquet(features_path)

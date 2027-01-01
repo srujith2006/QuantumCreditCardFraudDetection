@@ -176,7 +176,7 @@ def train_quantum_models(
         encoding="utf-8",
     )
 
-    from src.evaluation.metrics import choose_validation_thresholds, save_evaluation
+    from src.feature_engineering.evaluation.metrics import choose_validation_thresholds, save_evaluation
 
     results = []
     for architecture, model_name in (("vqc", "variational_quantum_classifier"), ("qnn", "quantum_neural_network")):

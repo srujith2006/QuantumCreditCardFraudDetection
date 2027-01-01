@@ -18,7 +18,7 @@ from xgboost import XGBClassifier
 
 from src.classical_models.pipeline import make_preprocessor, positive_probability
 from src.data_processing.paysim import analyze_dataset, chronological_split
-from src.evaluation.metrics import choose_validation_thresholds, save_comparison, save_evaluation
+from src.feature_engineering.evaluation.metrics import choose_validation_thresholds, save_comparison, save_evaluation
 from src.feature_engineering.historical import HistoryConfig, training_features
 
 
