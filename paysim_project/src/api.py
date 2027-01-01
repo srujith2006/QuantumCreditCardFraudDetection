@@ -3,6 +3,8 @@ from __future__ import annotations
 import io
 import json
 import os
+import base64
+import binascii
 from pathlib import Path
 from typing import Any
 
@@ -10,6 +12,10 @@ import pandas as pd
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from pqcrypto.kem import ml_kem_768
 
 from src.data_processing.paysim import analyze_dataset, validate_paysim_frame
 from src.inference.engine import FraudPredictionEngine
@@ -25,6 +31,15 @@ engine = FraudPredictionEngine(MODELS_DIR)
 uploaded_historical: pd.DataFrame | None = None
 uploaded_transactions: pd.DataFrame | None = None
 prediction_ledger: list[dict] = []
+pqc_public_key, pqc_secret_key = ml_kem_768.keygen()
+PQC_INFO = b"PaySim upload encryption v1"
+
+
+class EncryptedUpload(BaseModel):
+    algorithm: str
+    kem_ciphertext: str
+    nonce: str
+    ciphertext: str
 
 
 class HealthResponse(BaseModel):
@@ -70,6 +85,51 @@ def _read_json(path: Path):
 def health():
     registry = MODELS_DIR / "model_registry.json"
     return {"status": "ok", "models_available": registry.is_file()}
+
+
+@app.get("/api/pqc/public-key")
+def pqc_key():
+    return {"algorithm": "ML-KEM-768", "public_key": base64.b64encode(pqc_public_key).decode("ascii")}
+
+
+async def _decrypt_pqc_upload(envelope: EncryptedUpload) -> bytes:
+    if envelope.algorithm != "ML-KEM-768+A256GCM-v1":
+        raise HTTPException(status_code=400, detail="Unsupported encrypted upload algorithm")
+    try:
+        kem_ciphertext = base64.b64decode(envelope.kem_ciphertext, validate=True)
+        nonce = base64.b64decode(envelope.nonce, validate=True)
+        ciphertext = base64.b64decode(envelope.ciphertext, validate=True)
+        shared_secret = ml_kem_768.decaps(pqc_secret_key, kem_ciphertext)
+        key = HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=PQC_INFO).derive(shared_secret)
+        content = AESGCM(key).decrypt(nonce, ciphertext, PQC_INFO)
+    except (ValueError, binascii.Error) as error:
+        raise HTTPException(status_code=400, detail="Encrypted upload could not be authenticated") from error
+    if len(content) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Decrypted CSV exceeds the 25 MB limit")
+    return content
+
+
+async def _accept_encrypted_csv(envelope: EncryptedUpload) -> pd.DataFrame:
+    content = await _decrypt_pqc_upload(envelope)
+    try:
+        frame = pd.read_csv(io.BytesIO(content))
+        validate_paysim_frame(frame, require_target=False)
+        return frame
+    except (ValueError, pd.errors.ParserError, UnicodeDecodeError) as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+
+
+@app.post("/api/pqc/upload/{kind}", response_model=UploadResponse)
+async def pqc_upload(kind: str, envelope: EncryptedUpload):
+    global uploaded_historical, uploaded_transactions
+    if kind not in {"historical", "transactions"}:
+        raise HTTPException(status_code=404, detail="Unknown upload kind")
+    frame = await _accept_encrypted_csv(envelope)
+    if kind == "historical":
+        uploaded_historical = frame
+    else:
+        uploaded_transactions = frame
+    return {"rows": len(frame), "status": f"{kind} CSV validated (ML-KEM-768 + AES-256-GCM)"}
 
 
 @app.get("/api/models", response_model=dict[str, Any])
