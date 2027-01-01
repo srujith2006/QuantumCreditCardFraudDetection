@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
+from typing import cast
 
 import joblib
 import numpy as np
@@ -54,11 +55,11 @@ def _weight_shape(architecture: str):
 
 def _logit(qnode, features, weights, readout):
     measurements = qnode(features, weights)
-    return qml.math.dot(qml.math.stack(measurements), readout)
+    return qml.math.dot(qml.math.stack(measurements), readout)  # type: ignore[attr-defined]
 
 
 def _probability(qnode, features, weights, readout):
-    return 1.0 / (1.0 + qml.math.exp(-_logit(qnode, features, weights, readout)))
+    return 1.0 / (1.0 + qml.math.exp(-_logit(qnode, features, weights, readout)))  # type: ignore[operator]
 
 
 def _predict_probabilities(qnode, values, weights, readout):
@@ -80,10 +81,10 @@ def train_variational_model(values, labels, architecture: str, *, epochs: int = 
     optimizer = qml.AdamOptimizer(stepsize=0.025)
     for _ in range(epochs):
         def loss(current_weights, current_readout):
-            probabilities = qml.math.stack(
+            probabilities = qml.math.stack(  # type: ignore[attr-defined]
                 [_probability(qnode, row, current_weights, current_readout) for row in values]
             )
-            return qml.numpy.mean((probabilities - labels) ** 2)
+            return qml.numpy.mean((probabilities - labels) ** 2)  # type: ignore[attr-defined]
 
         weights, readout = optimizer.step(loss, weights, readout)
     return np.asarray(weights), np.asarray(readout)
@@ -135,7 +136,7 @@ def train_quantum_models(
     selector = SelectKBest(score_func=f_classif, k=N_QUBITS)
     selected_train = selector.fit_transform(x_train, y_train)
     selected_test = selector.transform(x_test)
-    angle_scaler = MinMaxScaler(feature_range=(0, np.pi))
+    angle_scaler = MinMaxScaler(feature_range=cast(tuple[float, float], (0.0, float(np.pi))))
     selected_train = angle_scaler.fit_transform(selected_train)
     selected_test = angle_scaler.transform(selected_test)
     selected_train = np.clip(selected_train, 0, np.pi)

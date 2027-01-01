@@ -20,8 +20,8 @@ def test_labels_and_future_transaction_values_do_not_change_past_features(transa
     changed.loc[3, "newbalanceDest"] = 99999
     after_change = build_historical_features(changed)
 
-    assert original.loc[1].equals(after_change.loc[1])
-    assert original.loc[2].equals(after_change.loc[2])
+    assert original.iloc[1].equals(after_change.iloc[1])
+    assert original.iloc[2].equals(after_change.iloc[2])
     assert "nameOrig" not in MODEL_FEATURES
     assert "nameDest" not in MODEL_FEATURES
     assert "isFraud" not in MODEL_FEATURES

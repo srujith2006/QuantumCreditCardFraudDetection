@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
+from scipy.sparse import spmatrix
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
@@ -31,7 +32,7 @@ def make_preprocessor() -> ColumnTransformer:
     )
 
 
-def positive_probability(model, values: np.ndarray) -> np.ndarray:
+def positive_probability(model, values: np.ndarray | spmatrix) -> np.ndarray:
     classes = list(model.classes_)
     positive_index = classes.index(1)
     return model.predict_proba(values)[:, positive_index]

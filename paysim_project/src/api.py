@@ -15,9 +15,9 @@ from pydantic import BaseModel
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-from pqcrypto.kem import ml_kem_768
+from pqcrypto.kem import ml_kem_768  # type: ignore[attr-defined]
 
-from src.data_processing.paysim import analyze_dataset, validate_paysim_frame
+from src.data_processing.paysim import validate_paysim_frame
 from src.inference.engine import FraudPredictionEngine
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]

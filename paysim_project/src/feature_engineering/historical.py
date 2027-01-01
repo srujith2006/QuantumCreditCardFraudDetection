@@ -67,7 +67,7 @@ class AccountHistory:
             return
         cutoff = current_step - window_steps
         while self.events and self.events[0][0] < cutoff:
-            step, amount, kind, event_id = self.events.popleft()
+            _, amount, kind, event_id = self.events.popleft()
             self.amount_total -= amount
             self.type_counts[kind] -= 1
             if self.minimums and self.minimums[0][0] == event_id:
@@ -147,9 +147,9 @@ def _cumulative_features(frame: pd.DataFrame, original_index: pd.Index) -> pd.Da
         frequency = previous_count / (step - first_step + 1).clip(lower=1)
         return previous_count, previous_total, previous_step, elapsed, frequency
 
-    sender_count, sender_total, sender_last, sender_elapsed, sender_frequency = account_features(sender_codes)
-    receiver_count, receiver_total, receiver_last, receiver_elapsed, receiver_frequency = account_features(receiver_codes)
-    pair_count, _, pair_last, pair_elapsed, _ = account_features(pair_codes)
+    sender_count, sender_total, _, sender_elapsed, sender_frequency = account_features(sender_codes)
+    receiver_count, receiver_total, _, receiver_elapsed, receiver_frequency = account_features(receiver_codes)
+    pair_count, _, _, pair_elapsed, _ = account_features(pair_codes)
     sender_groups = amount.groupby(sender_codes, sort=False)
     sender_running_max = sender_groups.cummax().groupby(sender_codes, sort=False).shift(1).fillna(0)
     sender_running_min = sender_groups.cummin().groupby(sender_codes, sort=False).shift(1).fillna(0)

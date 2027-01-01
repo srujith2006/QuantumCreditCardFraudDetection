@@ -168,6 +168,8 @@ def train_classical_models(
         gc.collect()
 
         started = time.perf_counter()
+        if model is None:
+            raise RuntimeError(f"No model configuration was selected for {name}")
         validation_scores = positive_probability(model, x_validation)
         validation_seconds = time.perf_counter() - started
         del x_validation
@@ -219,8 +221,9 @@ def train_classical_models(
                 },
             }
         )
-        if hasattr(model, "n_iter_"):
-            metrics["iterations"] = int(np.max(model.n_iter_))
+        n_iter = getattr(model, "n_iter_", None)
+        if n_iter is not None:
+            metrics["iterations"] = int(np.max(n_iter))
         (reports_dir / f"{name}_metrics.json").write_text(
             json.dumps(metrics, indent=2), encoding="utf-8"
         )
@@ -237,8 +240,8 @@ def train_classical_models(
             },
             models_dir / f"{name}.joblib",
         )
-        if hasattr(model, "feature_importances_"):
-            importances = model.feature_importances_
+        importances = getattr(model, "feature_importances_", None)
+        if importances is not None:
             names = preprocessor.get_feature_names_out()
             importance_frame = sorted(zip(names, importances), key=lambda item: item[1], reverse=True)
             with (reports_dir / f"{name}_feature_importance.csv").open("w", encoding="utf-8", newline="") as stream:
